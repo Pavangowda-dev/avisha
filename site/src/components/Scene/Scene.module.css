@@ -1,0 +1,36 @@
+.room {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--room);
+  isolation: isolate;
+}
+
+/* a soft key light from above, and its pool on the floor under the set */
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% 38%, var(--room-light), transparent 70%),
+    radial-gradient(48% 9% at 50% 97%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(140% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6));
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  padding: var(--stage-margin-y) var(--stage-margin);
+  display: grid;
+  place-items: center;
+}
+
+.fit {
+  /* the size container is the padded box, so the set can never touch the edges */
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}

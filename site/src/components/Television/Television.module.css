@@ -1,0 +1,387 @@
+/*
+ * A near-square chrome portable, proportioned like the reference set.
+ * Geometry is in --u (1% of the set's width). Landscape, top to bottom:
+ *   antenna 9 · cabinet 76.5 (rim 1.2 + pad 2.2 · bezel 61.4 around a 1.2:1 screen · gap 1.8 · strip 6.5) · base 3.5
+ *   → the whole set is 100 × 89u  (ratio 1.124, --tv-ratio-landscape)
+ * Columns: [ screen (bezel 72.2u) | gap 2 | control column 19u ]
+ * --u is the largest size at which the set fits the window; it never stretches.
+ */
+.tv {
+  --fit-ratio: var(--tv-ratio-landscape);
+  --max-h: 89;
+  --u: calc(min(100cqw, 100cqh * var(--fit-ratio)) / 100);
+  --antenna-x: 50%;
+  --rod-length: calc(var(--u) * 21);
+  --antenna-scale: 0.5;
+  --antenna-zone: calc(var(--u) * 9);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--u) * 100);
+  height: min(100cqh, calc(var(--u) * var(--max-h)));
+  padding-top: var(--antenna-zone);
+  isolation: isolate;
+}
+
+/* ─── the chrome shell: a rolled, mirror-bright rim around a satin face ─── */
+.cabinet {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 19);
+  grid-template-rows: minmax(0, 1fr) calc(var(--u) * 6.5);
+  grid-template-areas:
+    'screen panel'
+    'strip strip';
+  gap: calc(var(--u) * 1.8) calc(var(--u) * 2);
+  padding: calc(var(--u) * 2.2);
+  border: calc(var(--u) * 1.2) solid transparent;
+  border-radius: calc(var(--u) * 4.4);
+  background:
+    /* glare from the key light, top left */
+    radial-gradient(55% 30% at 20% 0%, rgba(255, 255, 255, 0.8), transparent 70%) padding-box,
+    /* vertical reflections across the face: dark at the edges, bright streaks inside */
+    linear-gradient(
+        90deg,
+        rgba(55, 60, 66, 0.45) 0%,
+        transparent 6%,
+        rgba(255, 255, 255, 0.45) 10%,
+        transparent 17%,
+        transparent 82%,
+        rgba(255, 255, 255, 0.5) 90%,
+        rgba(55, 60, 66, 0.4) 100%
+      )
+      padding-box,
+    /* satin face, falling off toward the bottom */
+    linear-gradient(180deg, #f3f4f6 0%, #d9dce0 28%, #c6cacf 60%, #a9aeb4 100%) padding-box,
+    /* the rolled rim: dark ends left and right */
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 5%, transparent 95%, rgba(0, 0, 0, 0.55)) border-box,
+    /* the rolled rim: bright top, mirror band, dark underside */
+    linear-gradient(180deg, #ffffff 0%, #a2a7ae 28%, #fbfcfd 48%, #c4c8cd 62%, #5f646b 84%, #26292d 100%) border-box;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 calc(var(--u) * 0.6) calc(var(--u) * 0.8) rgba(0, 0, 0, 0.18),
+    0 0 0 1px #0d0e10,
+    0 calc(var(--u) * 2) calc(var(--u) * 4) rgba(0, 0, 0, 0.8);
+}
+
+/* a broad diagonal sweep of reflected light across the whole face */
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 3.2);
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(118deg, transparent 34%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0.04) 47%, transparent 52%);
+}
+
+/* ─── the bezel: a fat polished pillow around the tube ─── */
+.bezel {
+  grid-area: screen;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: calc(var(--u) * 3.6);
+  border-radius: calc(var(--u) * 6.6) / calc(var(--u) * 7.4);
+  background:
+    /* the roll of the pillow: bright along its crown, darker toward its edges */
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 22%, transparent 74%, rgba(0, 0, 0, 0.28)),
+    /* each side catches the studio differently: bright top and right, dark left, mid bottom */
+    conic-gradient(
+      from -40deg,
+      #ffffff 0deg,
+      #dfe2e5 22deg,
+      #8a8f96 52deg,
+      #f4f5f7 86deg,
+      #ffffff 104deg,
+      #aeb3b9 140deg,
+      #565b62 182deg,
+      #c3c7cc 222deg,
+      #f6f7f8 246deg,
+      #6a6f76 284deg,
+      #2c3034 316deg,
+      #b7bbc1 342deg,
+      #ffffff 360deg
+    );
+  box-shadow:
+    0 0 0 calc(var(--u) * 0.22) #2a2d31,
+    0 0 0 calc(var(--u) * 0.42) rgba(255, 255, 255, 0.75),
+    0 calc(var(--u) * 0.5) calc(var(--u) * 0.9) rgba(0, 0, 0, 0.3),
+    inset 0 0 0 calc(var(--u) * 0.18) rgba(255, 255, 255, 0.85),
+    inset 0 calc(var(--u) * 0.6) 0 rgba(255, 255, 255, 0.45),
+    inset 0 calc(var(--u) * -0.6) 0 rgba(0, 0, 0, 0.22);
+}
+
+/* ─── the control column: glossy black, framed in chrome ─── */
+.panel {
+  grid-area: panel;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--u) * 1.1);
+  min-height: 0;
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 1.1) calc(var(--u) * 1.1);
+  border-radius: calc(var(--u) * 2.2);
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.1), transparent 30%),
+    linear-gradient(180deg, #24272b, var(--panel-black) 60%, #0e0f11);
+  box-shadow:
+    0 0 0 calc(var(--u) * 0.22) #0b0c0d,
+    0 0 0 calc(var(--u) * 0.55) #e9ebee,
+    0 0 0 calc(var(--u) * 0.7) #6b7077,
+    inset 0 calc(var(--u) * 0.3) calc(var(--u) * 0.5) rgba(0, 0, 0, 0.6);
+  contain: size;
+}
+
+.panelTitle {
+  font-family: var(--font-label);
+  font-size: max(9px, calc(var(--u) * 0.7));
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--panel-ink);
+  opacity: 0.6;
+}
+
+.dials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: calc(var(--u) * 2.2) calc(var(--u) * 0.4);
+  padding-top: calc(var(--u) * 0.6);
+}
+
+/* lower block: ribbed silver (like the reference), with the power switch on it */
+.lower {
+  /* labels printed on silver are dark */
+  --panel-ink: #1d1f22;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding-top: calc(var(--u) * 1.6);
+  border-radius: calc(var(--u) * 1.2);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 14%, transparent 86%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(
+      180deg,
+      #f7f8f9 0 1px,
+      #c6cacf 1px calc(var(--u) * 0.25),
+      #8d929a calc(var(--u) * 0.25) calc(var(--u) * 0.45),
+      #e3e5e8 calc(var(--u) * 0.45) calc(var(--u) * 0.6)
+    );
+  box-shadow:
+    0 0 0 calc(var(--u) * 0.18) #0b0c0d,
+    inset 0 calc(var(--u) * 0.3) calc(var(--u) * 0.4) rgba(0, 0, 0, 0.35);
+}
+
+/* ─── the chrome strip along the bottom ─── */
+.strip {
+  grid-area: strip;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.6);
+  padding: calc(var(--u) * 0.9) calc(var(--u) * 1.8);
+  border-radius: calc(var(--u) * 1.6);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 8%, transparent 92%, rgba(0, 0, 0, 0.25)),
+    linear-gradient(180deg, #ffffff 0%, #cfd2d6 22%, #f1f2f4 48%, #b3b8be 74%, #8a8f96 100%);
+  box-shadow:
+    0 0 0 calc(var(--u) * 0.2) #2a2d31,
+    0 0 0 calc(var(--u) * 0.38) rgba(255, 255, 255, 0.8),
+    inset 0 calc(var(--u) * 0.15) 0 #ffffff,
+    inset 0 calc(var(--u) * -0.2) 0 rgba(0, 0, 0, 0.3);
+}
+
+.plateSlot {
+  height: 72%;
+  display: flex;
+}
+
+/* a row of vent slots punched in the chrome */
+.slots {
+  flex: 1;
+  min-width: calc(var(--u) * 4);
+  height: 38%;
+  background: repeating-linear-gradient(90deg, #15171a 0 calc(var(--u) * 0.45), transparent calc(var(--u) * 0.45) calc(var(--u) * 1.15));
+  border-radius: calc(var(--u) * 0.2);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  opacity: 0.85;
+}
+
+.keys {
+  display: flex;
+  gap: calc(var(--u) * 1.3);
+  height: 76%;
+}
+
+.keys > * {
+  width: calc(var(--u) * 15);
+}
+
+/* ─── base: a dark plinth between two splayed chrome feet ─── */
+.base {
+  position: relative;
+  flex: none;
+  height: calc(var(--u) * 3.5);
+}
+
+.plinth {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: calc(var(--u) * 1.8);
+  border-radius: 0 0 calc(var(--u) * 0.6) calc(var(--u) * 0.6);
+  background: linear-gradient(180deg, #0f1012, #3c4045 55%, #1f2124);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.foot {
+  position: absolute;
+  top: calc(var(--u) * -0.3);
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3.6);
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #4e535a, #ffffff 38%, #a3a8ae 62%, #33373c);
+}
+
+.footL {
+  left: 7%;
+  transform: skewX(16deg);
+}
+
+.footR {
+  right: 7%;
+  transform: skewX(-16deg);
+}
+
+/* ─── short landscape phones: wider set so the controls stay usable ─── */
+@media (orientation: landscape) and (max-height: 540px) {
+  .tv {
+    --fit-ratio: 1.6;
+    --max-h: 1000;
+    --antenna-zone: calc(var(--u) * 5);
+    --antenna-scale: 0.32;
+  }
+
+  .cabinet {
+    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 24);
+    grid-template-rows: minmax(0, 1fr) max(44px, calc(var(--u) * 7));
+  }
+
+  .panelTitle {
+    display: none;
+  }
+
+  .dials {
+    gap: 2px;
+  }
+}
+
+/* ─── portrait: screen on top, dials in a row, then the strip ─── */
+@media (max-aspect-ratio: 4/5) {
+  .tv {
+    --fit-ratio: var(--tv-ratio-portrait);
+    --max-h: 222;
+    --antenna-x: 50%;
+    --rod-length: calc(var(--u) * 24);
+    --antenna-scale: 0.48;
+    --antenna-zone: calc(var(--u) * 9);
+  }
+
+  .cabinet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'screen'
+      'panel'
+      'strip';
+    gap: calc(var(--u) * 3);
+    padding: calc(var(--u) * 3.4);
+    border-width: calc(var(--u) * 2);
+    border-radius: calc(var(--u) * 7);
+  }
+
+  .sheen {
+    border-radius: calc(var(--u) * 5);
+  }
+
+  .bezel {
+    padding: calc(var(--u) * 4.4);
+    border-radius: calc(var(--u) * 10) / calc(var(--u) * 11);
+  }
+
+  .panel {
+    contain: none;
+    flex-direction: row;
+    align-items: center;
+    gap: calc(var(--u) * 2);
+    padding: calc(var(--u) * 3) calc(var(--u) * 2.4) calc(var(--u) * 2.4);
+    border-radius: calc(var(--u) * 3.6);
+  }
+
+  .panelTitle {
+    display: none;
+  }
+
+  .dials {
+    flex: 1;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: calc(var(--u) * 1.2);
+  }
+
+  .lower {
+    flex: none;
+    width: calc(var(--u) * 21);
+    align-self: stretch;
+    padding-top: calc(var(--u) * 3);
+    border-radius: calc(var(--u) * 2);
+  }
+
+  .strip {
+    flex-wrap: wrap;
+    gap: calc(var(--u) * 2.4) calc(var(--u) * 2);
+    padding: calc(var(--u) * 2.4);
+    border-radius: calc(var(--u) * 3);
+  }
+
+  .keys {
+    order: -1;
+    flex: 1 0 100%;
+    height: calc(var(--u) * 11);
+    gap: calc(var(--u) * 2.4);
+  }
+
+  .keys > * {
+    width: auto;
+    flex: 1;
+  }
+
+  .plateSlot {
+    height: calc(var(--u) * 10);
+  }
+
+  .slots {
+    height: calc(var(--u) * 4);
+  }
+
+  .base {
+    height: calc(var(--u) * 4);
+  }
+
+  .foot {
+    width: calc(var(--u) * 6);
+    height: calc(var(--u) * 4.4);
+  }
+}

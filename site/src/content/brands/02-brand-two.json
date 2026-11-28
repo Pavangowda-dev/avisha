@@ -1,0 +1,22 @@
+{
+  "slug": "brand-two",
+  "name": "[Brand Two]",
+  "logo": "/logos/brand-two.svg",
+  "type": "worked-on",
+  "category": "[Category — e.g. Packaged foods]",
+  "year": 2025,
+  "role": "[Our role — e.g. Marketing intern, brand team]",
+  "brief": "[Two or three sentences: the problem the team handed you, and what a good result would look like.]",
+  "lookedAt": "[What you dug into — e.g. sales by region, retailer feedback, social listening, the pack itself.]",
+  "findings": [
+    "[Finding one — what the data showed that the team didn't expect.]",
+    "[Finding two — what customers told you in their own words.]",
+    "[Finding three — the constraint that shaped everything you did next.]"
+  ],
+  "recommendation": "[What we did — the plan you shipped, who you worked with, and what you owned yourselves.]",
+  "outcome": "[The result, stated plainly. Use a real number only if you can share it.]",
+  "images": [
+    { "src": "", "alt": "[Describe the image]", "label": "[Campaign creative · 4:3]" },
+    { "src": "", "alt": "[Describe the image]", "label": "[Before / after · 4:3]" }
+  ]
+}

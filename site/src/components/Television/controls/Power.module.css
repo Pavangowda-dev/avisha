@@ -1,0 +1,256 @@
+/* ─── rotary power switch ─── */
+.power {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 0.4);
+}
+
+.switch {
+  --size: calc(var(--u) * 6.6);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.switch:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.scale {
+  position: absolute;
+  inset: -24%;
+  pointer-events: none;
+}
+
+.off,
+.on {
+  position: absolute;
+  top: 0;
+  font-family: var(--font-label);
+  font-size: max(9px, calc(var(--u) * 0.68));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--panel-ink);
+  opacity: 0.75;
+}
+
+.off {
+  left: 0;
+}
+
+.on {
+  right: 0;
+}
+
+/* the knob: chrome with a fluted grip bar across it */
+.knob {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.35) 53%, transparent 56%),
+    linear-gradient(150deg, var(--chrome-hi), var(--chrome-2) 28%, var(--chrome-4) 52%, var(--chrome-1) 74%, var(--chrome-3));
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 calc(var(--u) * 0.18) 0 rgba(255, 255, 255, 0.7),
+    0 calc(var(--u) * 0.35) 0 rgba(0, 0, 0, 0.6),
+    0 calc(var(--u) * 0.6) calc(var(--u) * 0.6) rgba(0, 0, 0, 0.55);
+}
+
+.bar {
+  position: absolute;
+  left: 40%;
+  right: 40%;
+  top: 8%;
+  bottom: 8%;
+  border-radius: calc(var(--u) * 0.6);
+  background: linear-gradient(90deg, var(--chrome-4), var(--chrome-hi) 45%, var(--chrome-2) 60%, var(--chrome-dark));
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    calc(var(--u) * 0.25) 0 calc(var(--u) * 0.3) rgba(0, 0, 0, 0.45);
+}
+
+.bar::after {
+  /* the index notch */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 2px;
+  height: 22%;
+  translate: -50% 0;
+  background: #fff;
+}
+
+.pilot {
+  position: absolute;
+  top: calc(var(--u) * -1.6);
+  width: max(8px, calc(var(--u) * 0.9));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5b2a20, #1e0b07);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background 300ms, box-shadow 300ms;
+}
+
+.pilot[data-on] {
+  background: radial-gradient(circle at 35% 30%, #fff0d0, #ff6a3a 42%, #b8240f);
+  box-shadow:
+    0 0 calc(var(--u) * 0.7) rgba(255, 90, 40, 0.9),
+    0 0 calc(var(--u) * 1.8) rgba(255, 90, 40, 0.4);
+}
+
+.caption,
+.toggleCaption {
+  font-family: var(--font-label);
+  font-size: max(9px, calc(var(--u) * 0.68));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--panel-ink);
+  opacity: 0.75;
+}
+
+/* ─── speaker toggle (sits on the chrome strip) ─── */
+.toggleGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 0.2);
+}
+
+.toggleCaption {
+  color: #2f3236;
+  opacity: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.toggle {
+  position: relative;
+  width: max(30px, calc(var(--u) * 3));
+  height: max(30px, calc(var(--u) * 3.4));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: calc(var(--u) * 0.5);
+  touch-action: manipulation;
+}
+
+.toggle::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 1.6);
+  height: calc(var(--u) * 1.6);
+  min-width: 16px;
+  min-height: 16px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--chrome-hi), var(--chrome-3) 70%, var(--chrome-4));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 calc(var(--u) * 0.1) calc(var(--u) * 0.2) rgba(0, 0, 0, 0.5);
+}
+
+.lever {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(5px, calc(var(--u) * 0.5));
+  height: max(14px, calc(var(--u) * 1.5));
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--chrome-4), var(--chrome-hi) 45%, var(--chrome-3));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+  rotate: 180deg;
+  transition: rotate 380ms var(--ease-spring);
+}
+
+.toggle[data-on] .lever {
+  rotate: 0deg;
+}
+
+.toggle:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* ─── nameplate ─── */
+.nameplate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 34px;
+  padding: 0 calc(var(--u) * 1.4);
+  border: calc(var(--u) * 0.22) solid transparent;
+  border-radius: calc(var(--u) * 0.6);
+  cursor: pointer;
+  /* a raised badge: dark enamel field in a bright chrome bezel */
+  background:
+    linear-gradient(180deg, #2b2e33, #121316) padding-box,
+    linear-gradient(160deg, var(--chrome-hi), var(--chrome-3) 40%, var(--chrome-1) 60%, var(--chrome-4)) border-box;
+  box-shadow:
+    0 calc(var(--u) * 0.15) 0 rgba(0, 0, 0, 0.45),
+    inset 0 calc(var(--u) * 0.1) 0 rgba(255, 255, 255, 0.12);
+  touch-action: manipulation;
+}
+
+.nameplate:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.wordmark {
+  font-size: max(12px, calc(var(--u) * 1.35));
+  /* engraved chrome lettering */
+  background: linear-gradient(180deg, #ffffff, #c4c8cd 55%, #8b9097);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nameplate[aria-pressed='true'] .wordmark {
+  background: linear-gradient(180deg, #fff3d6, var(--pilot-amber));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (pointer: coarse) {
+  .toggle,
+  .nameplate {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .switch {
+    --size: calc(var(--u) * 8.6);
+  }
+
+  .off,
+  .on,
+  .caption,
+  .toggleCaption {
+    font-size: max(9px, calc(var(--u) * 1.6));
+  }
+
+  .wordmark {
+    font-size: max(13px, calc(var(--u) * 3.4));
+  }
+
+  .pilot {
+    top: calc(var(--u) * -2.6);
+    width: max(8px, calc(var(--u) * 1.8));
+  }
+}

@@ -1,0 +1,218 @@
+/* All CRT overlays are absolutely positioned and never take pointer events.
+   z-order inside the screen: picture 1 · static 2 · beam 3 · readout 4 · grain 5 · scanlines 6 · glass 7 · vignette 8 */
+
+/* ─── static ─── */
+.static {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  background: #6f6d66;
+  transition: opacity 120ms ease-out;
+}
+
+.static[data-active] {
+  opacity: 0.94;
+  transition: none;
+}
+
+.snow {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  image-rendering: pixelated;
+}
+
+.roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.36) 55%, transparent);
+  mix-blend-mode: screen;
+}
+
+.static[data-active] .roll {
+  animation: roll var(--t-static) linear;
+}
+
+@keyframes roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(480%);
+  }
+}
+
+/* ─── on-screen readout ─── */
+.readoutLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.readout {
+  position: absolute;
+  top: 7.5%;
+  right: 8.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1em;
+  font-family: var(--font-readout);
+  color: var(--readout);
+  line-height: 0.9;
+  text-shadow:
+    0 0 0.18em rgba(140, 255, 140, 0.85),
+    0 0 0.6em rgba(120, 255, 120, 0.45),
+    1px 0 rgba(255, 80, 80, 0.35),
+    -1px 0 rgba(80, 160, 255, 0.35);
+  letter-spacing: 0.04em;
+}
+
+.ch {
+  font-size: clamp(30px, 8cqw, 76px);
+}
+
+.readout[data-phase='tuning'] .ch {
+  font-size: clamp(40px, 11cqw, 104px);
+  color: #e8ffe2;
+}
+
+.name {
+  font-size: clamp(18px, 3.6cqw, 34px);
+  max-width: 22ch;
+  text-align: right;
+  /* a dark key behind the text, like a character generator */
+  padding: 0.05em 0.25em;
+  background: rgba(8, 14, 10, 0.42);
+}
+
+/* ─── grain ─── */
+.grain {
+  position: absolute;
+  inset: -12%;
+  z-index: 5;
+  pointer-events: none;
+  background-image: url('/textures/grain.webp');
+  background-size: 200px 200px;
+  opacity: 0.06;
+  animation: grain 0.9s steps(6) infinite;
+  animation-play-state: var(--idle-play);
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6%, 4%);
+  }
+  40% {
+    transform: translate(5%, -5%);
+  }
+  60% {
+    transform: translate(-3%, 7%);
+  }
+  80% {
+    transform: translate(7%, 2%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ─── scanlines ─── */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 1px, rgba(0, 0, 0, 0.26) 1.5px 2.4px, rgba(0, 0, 0, 0) 3px);
+  animation: flicker 5.3s steps(1) infinite;
+  animation-play-state: var(--idle-play);
+}
+
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  7% {
+    opacity: 0.8;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  41% {
+    opacity: 0.86;
+  }
+  43% {
+    opacity: 0.96;
+  }
+  77% {
+    opacity: 0.83;
+  }
+  78% {
+    opacity: 0.93;
+  }
+}
+
+
+/* ─── glass ─── */
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: inherit;
+  /* curvature: edges fall off into the bezel, centre stays bright */
+  background:
+    /* curvature: the picture rolls off into the bezel at every edge */
+    radial-gradient(ellipse 58% 62% at 50% 50%, transparent 82%, rgba(0, 0, 0, 0.35) 94%, rgba(0, 0, 0, 0.6) 100%),
+    /* specular hot spot, upper left — toward the window */
+    radial-gradient(18% 12% at 22% 14%, rgba(255, 250, 238, 0.13), transparent 70%),
+    /* the broad sheen across the bulge */
+    radial-gradient(120% 70% at 35% -18%, rgba(255, 248, 232, 0.12), rgba(255, 248, 232, 0.03) 50%, transparent 62%),
+    /* faint lower-right return */
+    radial-gradient(60% 40% at 88% 108%, rgba(255, 240, 220, 0.05), transparent 70%);
+}
+
+/* the window, reflected in the tube: two soft panes, skewed by the curve */
+.reflection {
+  position: absolute;
+  left: 9%;
+  top: 6%;
+  width: 30%;
+  height: 34%;
+  transform: skewX(-12deg) rotate(-6deg);
+  border-radius: 28% 18% 30% 22% / 30% 22% 30% 26%;
+  background:
+    linear-gradient(90deg, transparent 47%, rgba(0, 0, 0, 0.25) 49%, rgba(0, 0, 0, 0.25) 52%, transparent 54%),
+    linear-gradient(180deg, rgba(255, 250, 238, 0.075), rgba(255, 250, 238, 0.015));
+  opacity: 0.4;
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.32) 82%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .scanlines {
+    animation: none;
+  }
+}

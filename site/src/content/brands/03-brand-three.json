@@ -1,0 +1,22 @@
+{
+  "slug": "brand-three",
+  "name": "[Brand Three]",
+  "logo": "/logos/brand-three.svg",
+  "type": "researched",
+  "category": "[Category — e.g. Quick commerce]",
+  "year": 2024,
+  "role": "[Our role — e.g. Category teardown]",
+  "brief": "[Two or three sentences: why this brand caught your eye, and what you set out to understand.]",
+  "lookedAt": "[What you studied — e.g. the app's onboarding, its ads over a quarter, reviews, and how three rivals position themselves.]",
+  "findings": [
+    "[Finding one — the promise the brand makes most often.]",
+    "[Finding two — where the experience breaks that promise.]",
+    "[Finding three — the audience it is quietly winning, or losing.]"
+  ],
+  "recommendation": "[What we'd do — the repositioning or the campaign idea, in two or three sentences.]",
+  "outcome": "[A one-line pull quote that sums up the case.]",
+  "images": [
+    { "src": "", "alt": "[Describe the image]", "label": "[Category map · 4:3]" },
+    { "src": "", "alt": "[Describe the image]", "label": "[Screenshot or moodboard · 4:3]" }
+  ]
+}

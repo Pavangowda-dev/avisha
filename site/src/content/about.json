@@ -1,0 +1,74 @@
+{
+  "brandName": "avisha",
+  "wordmark": "",
+  "names": [
+    "[Name One]",
+    "[Name Two]"
+  ],
+  "tagline": "[One line about you both — e.g. Two sisters from IIM [Campus], reading brands for a living.]",
+  "homePhoto": {
+    "src": "",
+    "alt": "[Name One] and [Name Two]",
+    "label": "[Photo of both of you · 4:3 · at least 1600×1200]"
+  },
+  "aboutPhoto": {
+    "src": "",
+    "alt": "[Name One] and [Name Two] together",
+    "label": "[Photo of you both together · 4:3]"
+  },
+  "logo": "/logos/avisha.svg",
+  "headline": "Two sisters who can't walk past a *shelf* without reading it.",
+  "intro": "[Two or three lines on why you started avisha.work together, and what you notice about brands that other people miss.]",
+  "people": [
+    {
+      "name": "[Name One]",
+      "campus": "IIM [Campus]",
+      "batch": "[Programme, Batch]",
+      "focus": "[Focus — e.g. consumer insight, brand positioning]",
+      "portrait": {
+        "src": "",
+        "alt": "Portrait of [Name One]",
+        "label": "[Portrait · 1:1]"
+      }
+    },
+    {
+      "name": "[Name Two]",
+      "campus": "IIM [Campus]",
+      "batch": "[Programme, Batch]",
+      "focus": "[Focus — e.g. go-to-market, brand storytelling]",
+      "portrait": {
+        "src": "",
+        "alt": "Portrait of [Name Two]",
+        "label": "[Portrait · 1:1]"
+      }
+    }
+  ],
+  "whatWeDoHeadline": "[One line on what you do — e.g. We read brands closely, then help them say the right thing.]",
+  "whatWeDo": [
+    {
+      "title": "Research",
+      "text": "[One line — e.g. brand audits, consumer interviews, category maps.]"
+    },
+    {
+      "title": "Strategy",
+      "text": "[One line — e.g. positioning, brand architecture, go-to-market.]"
+    },
+    {
+      "title": "Stories",
+      "text": "[One line — e.g. brand teardowns and write-ups, like the ones on these channels.]"
+    }
+  ],
+  "contact": {
+    "email": "[hello@avisha.work]",
+    "linkedin": [
+      {
+        "label": "LinkedIn · [Name One]",
+        "url": "https://www.linkedin.com/in/[name-one]"
+      },
+      {
+        "label": "LinkedIn · [Name Two]",
+        "url": "https://www.linkedin.com/in/[name-two]"
+      }
+    ]
+  }
+}

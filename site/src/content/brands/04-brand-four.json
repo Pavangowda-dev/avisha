@@ -1,0 +1,22 @@
+{
+  "slug": "brand-four",
+  "name": "[Brand Four]",
+  "logo": "/logos/brand-four.svg",
+  "type": "worked-on",
+  "category": "[Category — e.g. Consumer durables]",
+  "year": 2024,
+  "role": "[Our role — e.g. Live project, go-to-market]",
+  "brief": "[Two or three sentences: the launch or relaunch you worked on, and the audience it was meant for.]",
+  "lookedAt": "[What you dug into — e.g. dealer interviews, price ladders, the first fortnight of launch data.]",
+  "findings": [
+    "[Finding one — the insight the plan was built on.]",
+    "[Finding two — the channel that mattered more than anyone expected.]",
+    "[Finding three — what you would change now, looking back.]"
+  ],
+  "recommendation": "[What we did — the go-to-market plan, the assets you made, the people you convinced.]",
+  "outcome": "[The result, stated plainly. Use a real number only if you can share it.]",
+  "images": [
+    { "src": "", "alt": "[Describe the image]", "label": "[Launch creative · 4:3]" },
+    { "src": "", "alt": "[Describe the image]", "label": "[In-store / on-ground photo · 4:3]" }
+  ]
+}

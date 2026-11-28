@@ -1,0 +1,22 @@
+{
+  "slug": "brand-one",
+  "name": "[Brand One]",
+  "logo": "/logos/brand-one.svg",
+  "type": "researched",
+  "category": "[Category — e.g. D2C skincare]",
+  "year": 2025,
+  "role": "[Our role — e.g. Brand audit & consumer research]",
+  "brief": "[Two or three sentences: what question were you trying to answer about this brand, and why it was worth asking.]",
+  "lookedAt": "[What you studied — e.g. shelf presence across stores you visited, the brand's last few campaigns, the conversations you had with its customers, and how its competitors talk.]",
+  "findings": [
+    "[Finding one — the single most surprising thing you learned, in one or two sentences.]",
+    "[Finding two — a gap between what the brand says and what customers actually hear.]",
+    "[Finding three — something about the category that the brand isn't using yet.]"
+  ],
+  "recommendation": "[What we'd do — the move you would make if this were your brand, and the first step you'd take on Monday.]",
+  "outcome": "[A one-line pull quote that sums up the case — the thing you'd want a reader to remember.]",
+  "images": [
+    { "src": "", "alt": "[Describe the image]", "label": "[Campaign or product image · 4:3]" },
+    { "src": "", "alt": "[Describe the image]", "label": "[A slide from your deck · 4:3]" }
+  ]
+}

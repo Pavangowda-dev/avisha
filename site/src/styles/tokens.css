@@ -1,0 +1,91 @@
+/* ───────────────────────── avisha.work · design tokens ─────────────────────────
+   Every colour, size and timing used by the set lives here.                     */
+
+@property --u {
+  /* 1 --u = 1% of the television's width. Registered so it resolves to px where
+     it is declared (the TV), not inside nested size-containers like the screen. */
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 8px;
+}
+
+:root {
+  /* palette */
+  --wall: #e9dcc0;
+  --wall-warm: #f1e6cd;
+  --wall-shade: #cdb894;
+  --walnut: #9a4f22;
+  --walnut-mid: #713a19;
+  --walnut-deep: #4a2a16;
+  --ink: #2b1d14;
+  --ink-deep: #170f0a;
+  --screen-bg: #18201c;
+  --phosphor: #f3e9d2;
+  --phosphor-dim: #cfc5ae;
+  --phosphor-faint: rgba(243, 233, 210, 0.22);
+  --amber: #f2a541;
+  --amber-hot: #ffcf7a;
+  --readout: #b8ffb0;
+  --live-red: #e2553b;
+  --alu-light: #e8e1d2;
+  --alu-mid: #c9c0ae;
+  --alu-dark: #8f8673;
+  --brass: #c9a25a;
+  --bakelite: #2a1c14;
+  --bakelite-hi: #4a362a;
+  --bakelite-side: #120b07;
+
+  /* the room: a dark studio, one soft key light on the set */
+  --room: #0a0a0b;
+  --room-light: #1d1e21;
+
+  /* polished chrome (the cabinet, bezel, knobs, antenna) */
+  --chrome-hi: #fbfcfd;
+  --chrome-1: #e3e6e9;
+  --chrome-2: #b8bcc2;
+  --chrome-3: #8a8f96;
+  --chrome-4: #5c6168;
+  --chrome-dark: #2e3135;
+  --panel-black: #17181a;
+  --panel-ink: #d9dcdf;
+  --pilot-amber: #ffb347;
+
+  /* brand name: a placeholder until the agency typeface is chosen.
+     Swap the family (and add its font file) or set about.json → wordmark to an SVG. */
+  --font-brand: "DM Sans", system-ui, sans-serif;
+  --brand-weight: 500;
+  --brand-tracking: 0.24em;
+  --brand-case: lowercase;
+
+  /* type */
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-label: 'Space Mono', ui-monospace, monospace;
+  --font-readout: 'VT323', ui-monospace, monospace;
+
+  /* scene spacing */
+  --stage-margin: clamp(8px, 1.6vw, 28px);
+  --stage-margin-y: clamp(8px, 1.6vh, 20px);
+
+  /* television proportions: width / height of the most compact set (incl. antenna + legs).
+     See Television.module.css. */
+  --tv-ratio-landscape: 1.124;
+  --tv-ratio-portrait: 0.55;
+
+  /* focus */
+  --focus-ring: 0 0 0 2px var(--ink), 0 0 0 4px var(--amber);
+
+  /* idle effects (grain, flicker, sway, blinking) start paused; App sets this to
+     'running' once the set has powered on, so they never compete with first load */
+  --idle-play: paused;
+
+  /* timings */
+  --t-static: 450ms;
+  --t-swap: 140ms;
+  --t-readout: 2000ms;
+  --t-power-on: 1150ms;
+  --t-power-off: 700ms;
+  --t-afterglow: 1400ms;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-crt: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
