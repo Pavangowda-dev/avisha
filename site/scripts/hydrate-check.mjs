@@ -1,7 +1,7 @@
 // Dev helper: loads the production preview and reports console errors (e.g. hydration mismatches).
 import { chromium } from 'playwright-core';
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
-for (const hash of ['', '#brand-three', '#about']) {
+for (const hash of ['', '#spec-projects', '#spec-projects/brand-two', '#mock-ups/3', '#contact', '#play', '#about']) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const msgs = [];
   page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && msgs.push(m.text().slice(0, 200)));

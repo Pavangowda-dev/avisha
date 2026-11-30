@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { channels, hashFor, indexFromHash } from '../content';
 import { ms } from '../lib/timing';
 import { sound } from '../lib/sound';
+import { navigate } from '../lib/route';
 
 export type Power = 'off' | 'warming' | 'on' | 'cooling';
 
@@ -97,10 +98,8 @@ export function useChannel({ reducedMotion, soundOn }: Options) {
     (index: number, { push = true }: { push?: boolean } = {}) => {
       const target = Math.max(0, Math.min(channels.length - 1, index));
       if (push) {
-        const hash = hashFor(channels[target]);
-        if (hash !== window.location.hash) {
-          history.pushState(null, '', hash || window.location.pathname + window.location.search);
-        }
+        // pressing a channel control always lands on the channel itself (closing any open project)
+        navigate(hashFor(channels[target]));
         if (live.current.soundOn) sound.click();
       }
 

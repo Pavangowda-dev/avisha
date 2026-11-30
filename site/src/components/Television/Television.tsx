@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import { about, channels } from '../../content';
+import { about, channels, dialKinds, indexOf } from '../../content';
 import type { Power, Readout } from '../../hooks/useChannel';
 import { Antenna } from './Antenna';
 import { Screen } from './Screen';
@@ -23,19 +23,16 @@ interface Props {
 
 /*
  * A chrome 1960s portable. Screen on the left in a thick chrome bezel; a black
- * control column on the right with one regulator (dial) per brand and the rotary
+ * control column on the right with four regulators (Spec Projects, Mock-ups,
+ * Contact Us, Play) and the rotary
  * power switch; a chrome strip along the bottom with the maker's nameplate
  * (→ CH 01), the two horizontal push-keys (About Us, What We Do) and the speaker toggle.
  */
 export function Television(p: Props) {
   const powered = p.power === 'on' || p.power === 'warming';
-  const idx = (kind: string) => channels.findIndex((c) => c.kind === kind);
-  const home = idx('home');
-  const aboutI = idx('about');
-  const servicesI = idx('services');
-  // four dials is the designed layout; with more brands each dial shrinks to fit
-  const brandCount = channels.filter((c) => c.kind === 'brand').length;
-  const dialScale = Math.min(1, 4 / Math.max(brandCount, 1));
+  const home = indexOf('home');
+  const aboutI = indexOf('about');
+  const servicesI = indexOf('services');
 
   // arrow keys / Home / End move between every channel control on the set
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -64,19 +61,20 @@ export function Television(p: Props) {
           <span className={s.panelTitle} aria-hidden="true">
             Channel
           </span>
-          <div className={s.dials} role="group" aria-label="Brand channels" style={{ ['--dial-scale' as string]: dialScale }}>
-            {channels.map((c, i) =>
-              c.kind === 'brand' ? (
+          <div className={s.dials} role="group" aria-label="Channels">
+            {dialKinds.map((kind) => {
+              const i = indexOf(kind);
+              return (
                 <Dial
-                  key={c.slug}
-                  channel={c}
+                  key={kind}
+                  channel={channels[i]}
                   active={i === p.selected}
                   powered={powered}
                   reducedMotion={p.reducedMotion}
                   onTune={() => p.onTune(i)}
                 />
-              ) : null,
-            )}
+              );
+            })}
           </div>
           <div className={s.lower}>
             <PowerKnob state={p.power} onPress={p.onPower} reducedMotion={p.reducedMotion} />

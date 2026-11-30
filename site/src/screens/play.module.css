@@ -1,0 +1,308 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.6cqi, 22px);
+  min-height: 100%;
+  padding: clamp(24px, 7cqi, 64px) clamp(22px, 8cqi, 76px) clamp(24px, 6cqi, 56px);
+  font-size: clamp(14px, 2.2cqi, 17px);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.2em 1em;
+}
+
+.kicker {
+  grid-column: 1 / -1;
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.5cqi, 13px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--phosphor-dim);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 6.4cqi, 60px);
+  line-height: 1;
+}
+
+.hud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.5cqi, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--phosphor-dim);
+}
+
+.clock {
+  font-family: var(--font-readout);
+  font-size: clamp(24px, 4.4cqi, 40px);
+  letter-spacing: 0.04em;
+  color: var(--readout);
+  text-shadow: 0 0 0.3em rgba(140, 255, 140, 0.5);
+}
+
+/* ─── the picture in the static ─── */
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  min-height: 150px;
+  overflow: hidden;
+  background: #101412;
+  box-shadow: inset 0 0 0 1px rgba(243, 233, 210, 0.18);
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  /* far off frequency the picture rolls and tears; on frequency it settles */
+  transform: translateX(var(--wobble, 0%)) skewX(var(--skew, 0deg));
+  filter: blur(calc((1 - var(--clarity, 0)) * 6px)) contrast(calc(0.6 + var(--clarity, 0) * 0.4));
+  transition: transform 120ms linear;
+}
+
+/* colour bars behind the card, like a station test card */
+.bars {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #c9c4b4 0 14.28%,
+    #c9b54a 0 28.57%,
+    #4fb5b0 0 42.85%,
+    #4fa04a 0 57.14%,
+    #a2479b 0 71.42%,
+    #b2423a 0 85.71%,
+    #3b4aa0 0
+  );
+  opacity: 0.55;
+}
+
+.card {
+  position: relative;
+  max-width: 78%;
+  padding: 1em 1.3em 1.1em;
+  background: #141816;
+  border-left: 0.3em solid var(--amber);
+  box-shadow: 0 0 0 1px rgba(243, 233, 210, 0.15);
+}
+
+.cardMark {
+  display: block;
+  margin-bottom: 0.45em;
+  font-size: clamp(12px, 1.6cqi, 15px);
+  color: var(--amber);
+}
+
+.cardText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 3.4cqi, 30px);
+  line-height: 1.2;
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: opacity 90ms linear;
+}
+
+.lockStamp {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  padding: 0.15em 0.5em;
+  font-family: var(--font-readout);
+  font-size: clamp(22px, 4cqi, 36px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--readout);
+  background: rgba(8, 14, 10, 0.6);
+  text-shadow: 0 0 0.3em rgba(140, 255, 140, 0.7);
+  animation: stamp 420ms var(--ease-spring) both;
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ─── tuner: signal meter + fine-tuning scale ─── */
+.tuner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: stretch;
+  gap: clamp(10px, 2cqi, 18px);
+}
+
+.meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: clamp(44px, 7cqi, 64px);
+  height: clamp(44px, 7cqi, 60px);
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(243, 233, 210, 0.15);
+}
+
+.bar {
+  flex: 1;
+  background: rgba(184, 255, 176, 0.14);
+  transition: background 120ms;
+}
+
+.bar[data-on] {
+  background: var(--readout);
+  box-shadow: 0 0 6px rgba(140, 255, 140, 0.6);
+}
+
+/* a radio-dial style scale with a red needle */
+.scale {
+  position: relative;
+  min-height: 52px;
+  background: linear-gradient(180deg, #2a2618, #1b1810);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 165, 65, 0.35),
+    inset 0 6px 14px rgba(0, 0, 0, 0.5);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ticks {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 8px;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(242, 165, 65, 0.9) 0 1px, transparent 1px 10%) 0 0 / 100% 100%,
+    repeating-linear-gradient(90deg, rgba(242, 165, 65, 0.5) 0 1px, transparent 1px 2%) 0 5px / 100% 9px no-repeat;
+}
+
+.numbers {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: 11px;
+  color: rgba(242, 165, 65, 0.85);
+  pointer-events: none;
+}
+
+.needle {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  translate: -50% 0;
+  margin-left: 0;
+  background: #ff4b2e;
+  box-shadow: 0 0 8px rgba(255, 80, 40, 0.8);
+  pointer-events: none;
+  transition: left 60ms linear;
+}
+
+/* the real control: a native range, invisible but focusable and keyboard-driven */
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.scale:focus-within {
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 165, 65, 0.35),
+    0 0 0 2px var(--ink),
+    0 0 0 4px var(--amber);
+}
+
+/* ─── actions ─── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 44px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.6em 1.2em;
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.6cqi, 14px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.primary {
+  border: 1px solid var(--amber);
+  background: var(--amber);
+  color: #1d1208;
+  text-shadow: none;
+}
+
+.primary:hover {
+  background: var(--amber-hot);
+}
+
+.secondary {
+  border: 1px solid rgba(243, 233, 210, 0.55);
+  background: transparent;
+  color: var(--phosphor);
+}
+
+.hint,
+.result {
+  margin: 0;
+  color: var(--phosphor-dim);
+}
+
+.result strong {
+  font-family: var(--font-readout);
+  font-size: 1.5em;
+  font-weight: 400;
+  color: var(--readout);
+}
+
+@container (max-width: 480px) {
+  .stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card {
+    max-width: 90%;
+  }
+}

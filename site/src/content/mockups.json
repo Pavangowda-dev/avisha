@@ -1,0 +1,53 @@
+{
+  "headline": "[One line introducing your mock-ups — e.g. Ideas we couldn’t stop ourselves from making.]",
+  "items": [
+    {
+      "title": "[Mock-up 1 title]",
+      "brand": "[Brand]",
+      "src": "",
+      "alt": "[Describe mock-up 1]",
+      "label": "[Mock-up 1 · 4:3 · 1600×1200]",
+      "caption": "[One line on what this mock-up shows and why.]"
+    },
+    {
+      "title": "[Mock-up 2 title]",
+      "brand": "[Brand]",
+      "src": "",
+      "alt": "[Describe mock-up 2]",
+      "label": "[Mock-up 2 · 4:3 · 1600×1200]",
+      "caption": "[One line on what this mock-up shows and why.]"
+    },
+    {
+      "title": "[Mock-up 3 title]",
+      "brand": "[Brand]",
+      "src": "",
+      "alt": "[Describe mock-up 3]",
+      "label": "[Mock-up 3 · 4:3 · 1600×1200]",
+      "caption": "[One line on what this mock-up shows and why.]"
+    },
+    {
+      "title": "[Mock-up 4 title]",
+      "brand": "[Brand]",
+      "src": "",
+      "alt": "[Describe mock-up 4]",
+      "label": "[Mock-up 4 · 4:3 · 1600×1200]",
+      "caption": "[One line on what this mock-up shows and why.]"
+    },
+    {
+      "title": "[Mock-up 5 title]",
+      "brand": "[Brand]",
+      "src": "",
+      "alt": "[Describe mock-up 5]",
+      "label": "[Mock-up 5 · 4:3 · 1600×1200]",
+      "caption": "[One line on what this mock-up shows and why.]"
+    },
+    {
+      "title": "[Mock-up 6 title]",
+      "brand": "[Brand]",
+      "src": "",
+      "alt": "[Describe mock-up 6]",
+      "label": "[Mock-up 6 · 4:3 · 1600×1200]",
+      "caption": "[One line on what this mock-up shows and why.]"
+    }
+  ]
+}

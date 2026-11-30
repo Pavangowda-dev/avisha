@@ -1,7 +1,13 @@
 {
   "slug": "brand-four",
   "name": "[Brand Four]",
+  "title": "[Project title — e.g. A relaunch idea for Brand Four]",
   "logo": "/logos/brand-four.svg",
+  "cover": {
+    "src": "",
+    "alt": "[Describe the cover image]",
+    "label": "[Cover image · 16:9 · 1600×900]"
+  },
   "type": "worked-on",
   "category": "[Category — e.g. Consumer durables]",
   "year": 2024,
@@ -16,7 +22,15 @@
   "recommendation": "[What we did — the go-to-market plan, the assets you made, the people you convinced.]",
   "outcome": "[The result, stated plainly. Use a real number only if you can share it.]",
   "images": [
-    { "src": "", "alt": "[Describe the image]", "label": "[Launch creative · 4:3]" },
-    { "src": "", "alt": "[Describe the image]", "label": "[In-store / on-ground photo · 4:3]" }
+    {
+      "src": "",
+      "alt": "[Describe the image]",
+      "label": "[Launch creative · 4:3]"
+    },
+    {
+      "src": "",
+      "alt": "[Describe the image]",
+      "label": "[In-store / on-ground photo · 4:3]"
+    }
   ]
 }

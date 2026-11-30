@@ -4,9 +4,19 @@ A one-screen portfolio built as a polished-chrome 1960s portable television, sta
 
 The controls are on the set:
 
-- **Regulators (dials)**, in the black column on the right: one per brand. Pressing one turns it to ON, its pilot lamp lights, and the TV tunes to that brand.
-- **Two horizontal push-keys** on the chrome strip: **About Us** (with a small photo of you both on the key) and **What We Do**.
-- **Rotary power switch** with a pilot lamp, **speaker toggle**, and the **nameplate**. Pressing the nameplate returns to CH 01.
+| Control | Channel | What's on screen |
+|---|---|---|
+| Nameplate (bottom strip) | **CH 01 · On Air** | The photo of you both, with your names in a "live" caption |
+| Regulator 1 | **CH 02 · Spec Projects** | A sliding panel of project cards; opening one shows the full project |
+| Regulator 2 | **CH 03 · Mock-ups** | A sliding gallery; opening one shows it large, with its caption |
+| Regulator 3 | **CH 04 · Contact Us** | Email, LinkedIn, and a message form that opens the visitor's email app |
+| Regulator 4 | **CH 05 · Play** | *Signal Hunt*, a small tuning game |
+| Push-key 1 | **CH 06 · About Us** | The two of you, your profiles and contact links |
+| Push-key 2 | **CH 07 · What We Do** | Your practice, in three parts |
+
+Pressing a regulator turns it to ON, lights its pilot lamp and tunes the TV (with static). The rotary power switch, speaker toggle and pilot lamp work as you'd expect.
+
+Every channel and every opened project has its own link, so they can be shared and the Back button works: `avisha.work/#spec-projects`, `avisha.work/#spec-projects/brand-two`, `avisha.work/#mock-ups/3`, `avisha.work/#play`.
 
 Built with Vite, React, TypeScript, CSS Modules and Framer Motion. Fonts are self-hosted with Fontsource.
 
@@ -23,51 +33,73 @@ npm run preview    # serve the production build at http://localhost:4173
 
 ---
 
-## Adding a brand (a new channel)
+## Adding a spec project
 
-1. Create a JSON file in `src/content/brands/`. **The file name sets the channel order**, so start it with a number:
+Each spec project is one JSON file in `src/content/projects/`. The file name sets the order in the sliding panel, so start it with a number:
 
-   ```
-   src/content/brands/
-     01-brand-one.json     → CH 02
-     02-brand-two.json     → CH 03
-     03-brand-three.json   → CH 04
-     04-brand-four.json    → CH 05
-     05-your-new-brand.json → CH 06   (About Us moves to CH 07 automatically)
-   ```
+```
+src/content/projects/
+  01-project-one.json
+  02-project-two.json
+  03-project-three.json
+  04-project-four.json
+  05-your-new-project.json   ← add a file, and a card appears
+```
 
-   CH 01 is always the home picture. About Us and What We Do are always the last two channels. Channel numbers, dials, the URL and "Next channel" all update on their own.
+Fill it in. Every field is shown on screen:
 
-2. Fill it in. Every field is shown on screen:
+```json
+{
+  "slug": "your-brand",
+  "name": "Your Brand",
+  "title": "A relaunch idea for Your Brand",
+  "logo": "/logos/your-brand.svg",
+  "cover": { "src": "/photos/your-brand-cover.jpg", "alt": "What the cover shows", "label": "Shown while src is empty" },
+  "type": "researched",
+  "category": "D2C skincare",
+  "year": 2025,
+  "role": "Brand audit & positioning",
+  "brief": "What question you were answering, and why it mattered.",
+  "lookedAt": "What you studied.",
+  "findings": ["Finding one.", "Finding two.", "Finding three."],
+  "recommendation": "What you'd do (researched) / what you did (worked on).",
+  "outcome": "A one-line pull quote.",
+  "images": [
+    { "src": "/photos/your-brand-1.jpg", "alt": "What the image shows", "label": "Shown while src is empty" }
+  ]
+}
+```
 
-   ```json
-   {
-     "slug": "your-new-brand",
-     "name": "Your New Brand",
-     "logo": "/logos/your-new-brand.svg",
-     "type": "researched",
-     "category": "D2C skincare",
-     "year": 2025,
-     "role": "Brand audit & consumer research",
-     "brief": "What question were you answering, and why it mattered.",
-     "lookedAt": "What you studied.",
-     "findings": ["Finding one.", "Finding two.", "Finding three."],
-     "recommendation": "What you'd do (researched) / what you did (worked on).",
-     "outcome": "A one-line pull quote.",
-     "images": [
-       { "src": "/photos/your-new-brand-1.jpg", "alt": "What the image shows", "label": "Shown while src is empty" }
-     ]
-   }
-   ```
+- `name` is the **brand** (the big name on the card); `title` is the **project** (the line under it).
+- `slug` becomes the project's link: `avisha.work/#spec-projects/your-brand`. Use lowercase letters and hyphens.
+- `type` is `"researched"` or `"worked-on"`. It sets the tag and switches the heading between **What we'd do** and **What we did**.
+- `cover` is the card image and the wide picture at the top of the project (16:9 works for both).
+- `findings` can hold any number of items; three reads best. `images` can be empty (`[]`).
+- Any picture with an empty `src` shows a labelled placeholder box at the same size, so the layout doesn't jump when the real photo arrives.
 
-   - `slug` becomes the shareable link: `avisha.work/#your-new-brand`. Use lowercase letters and hyphens.
-   - `type` is `"researched"` or `"worked-on"`. It sets the tag on screen and switches the heading between **What we'd do** and **What we did**.
-   - `findings` can hold any number of items; three reads best.
-   - `images` can be empty (`[]`). An image with an empty `src` shows a labelled placeholder box at the same size, so the layout doesn't jump when the real photo arrives.
+There's no limit to how many projects the panel holds: it slides through them all.
 
-3. Add the logo (see below).
+## Adding mock-ups
 
-**How many brands fit:** the set is designed around four dials. With five or six brands, the dials shrink automatically to fit (tested with six). Beyond six, they get too small to turn comfortably.
+Mock-ups live in `src/content/mockups.json`: a one-line `headline`, then a list of `items`, each with a `title`, the `brand` it's for, the image (`src`, `alt`) and a one-line `caption`. Add or remove items freely; the gallery and the "Mock-up 03 / 06" counters update on their own.
+
+## Contact, About Us, What We Do
+
+Everything is in `src/content/about.json`:
+
+- **Contact Us**: `contactHeadline`, plus `contact.email` and the two LinkedIn links (used on Contact Us, About Us and What We Do). The message form needs no server; it opens the visitor's email app with the message addressed to you and ready to send.
+- **Spec Projects intro line**: `projectsHeadline`.
+- **About Us**: `headline`, `intro`, the photo of you both (`aboutPhoto`) and the two profile cards (`people`).
+- **What We Do**: `whatWeDoHeadline` and its three parts (`whatWeDo`).
+- **CH 01**: your `names` and the one-line `tagline` under them.
+
+In `headline`, wrap a word in asterisks (`*shelf*`) to set it in amber italics. Square brackets in the sample text, like `[Name One]`, mean "replace me". The email link removes the brackets automatically, so `[hello@avisha.work]` works as `hello@avisha.work` until you swap in the real address.
+
+## The game (Play)
+
+*Signal Hunt*: a picture is buried in static. Visitors turn the fine-tuning scale (drag it, scroll on it, or use the arrow keys) until it clears. The signal meter and the picture show how close they are, and holding the right spot locks the signal. There are three signals against the clock, then a "Contact us" button.
+
+Its words are in `src/content/play.json`: the `intro`, one message per round in `rounds` (add a fourth line and there are four rounds), and the closing `cta`.
 
 ---
 
@@ -80,20 +112,22 @@ Put image files in `public/photos/` and point to them with paths that start with
 | Both of you (CH 01, home) | `about.json` → `homePhoto.src` | 4:3 | 1600×1200 or larger |
 | Both of you together (About Us key + top of About Us) | `about.json` → `aboutPhoto.src` | 4:3 | 1200×900 |
 | Portraits | `about.json` → `people[n].portrait.src` | 1:1 (square) | 800×800 |
-| Case-study images | brand JSON → `images[n].src` | 4:3 | 1200×900 |
+| Spec project cover | project JSON → `cover.src` | 16:9 | 1600×900 |
+| Spec project images | project JSON → `images[n].src` | 4:3 | 1200×900 |
+| Mock-ups | `mockups.json` → `items[n].src` | 4:3 | 1600×1200 |
 
 - Always fill in `alt`: it's what screen readers announce.
-- Export as **WebP or JPEG at about 80% quality** and keep each file under about 250 KB. Case-study images lazy-load, so they don't slow the first paint.
+- Export as **WebP or JPEG at about 80% quality** and keep each file under about 250 KB. Images lazy-load, so they don't slow the first paint.
 - The screen applies a light warm "broadcast" grade to photos automatically. You don't need to edit them for that.
 
 ## Replacing the logos
 
-Logos live in `public/logos/` as **SVG**. The four sample marks are placeholders.
+Logos live in `public/logos/` as **SVG**. The four brand marks (`brand-one.svg` …) are placeholders for your spec-project brands.
 
-- **One colour only, on a transparent background.** The site uses the SVG as a stencil (a CSS mask) and colours it itself: light grey under the dials, amber when that dial is on, cream on the screen. The colour in the file doesn't matter. Its shape does.
+- **One colour only, on a transparent background.** The site uses the SVG as a stencil (a CSS mask) and colours it itself. The colour in the file doesn't matter. Its shape does.
 - Use a **square-ish `viewBox`** (e.g. `0 0 100 100`) with a little padding around the mark.
 - A logo that only exists as a raster image (PNG) needs vectorising first. Figma, Illustrator or a free online tracer will do it, and the result needs to be a single shape or path.
-- `avisha.svg` is the small monogram next to the name on CH 01.
+- `spec.svg`, `mockups.svg`, `contact.svg` and `play.svg` are the icons under the four regulators. `avisha.svg` is the small monogram next to the name on CH 01.
 
 ## The brand name (agency font)
 
@@ -102,12 +136,6 @@ The name "avisha" on the chrome nameplate and in the corner of CH 01 comes from 
 - **To use a typeface:** put the font file in `public/fonts/`, add an `@font-face` rule for it to `src/styles/global.css`, then set `--font-brand` (and, if needed, `--brand-weight`, `--brand-tracking`, `--brand-case`) in `src/styles/tokens.css`.
 - **To use a drawn logo:** save it as a one-colour SVG, for example `public/brand/wordmark.svg`, and set `"wordmark": "/brand/wordmark.svg"` in `about.json`. It replaces the text everywhere and takes on the chrome/amber colouring automatically.
 - The name itself is `"brandName"` in `about.json`.
-
-## Editing About Us, What We Do, names and contact details
-
-Everything is in `src/content/about.json`: your names, the one-line description under them on CH 01, the About Us headline, intro and two profile cards, the **What We Do** headline (`whatWeDoHeadline`) and its three parts (`whatWeDo`), the email and both LinkedIn links.
-
-In `headline`, wrap a word in asterisks (`*shelf*`) to set it in amber italics. Square brackets in the sample text, like `[Name One]`, mean "replace me". The email link removes the brackets automatically, so `[hello@avisha.work]` works as `hello@avisha.work` until you swap in the real address.
 
 ---
 
@@ -119,18 +147,21 @@ src/
     Scene/          the dark studio and its key light
     Brand/          Wordmark (the one place the agency name is drawn)
     Television/     Television (chrome cabinet layout), Antenna, Screen
-      controls/     Dial (brand regulators), PushKey (About Us / What We Do),
+      controls/     Dial (the four regulators), PushKey (About Us / What We Do),
                     Power (rotary power switch, speaker toggle, nameplate)
     crt/            StaticCanvas, ChannelReadout, Scanlines, GlassOverlay
-  screens/          HomeChannel, BrandChannel, AboutChannel, WhatWeDoChannel, Placeholder
-  content/          brands/*.json, about.json, index.ts (loader + channel list)
-  hooks/            useChannel (power / tuning / readout state + URL hash), useReducedMotion
-  lib/              sound (synthesised, no audio files), timing (reads tokens.css)
+  screens/          HomeChannel, SpecProjectsChannel (+ ProjectDetail), MockupsChannel,
+                    ContactChannel, PlayChannel (Signal Hunt), AboutChannel, WhatWeDoChannel,
+                    Carousel (the sliding panel), Placeholder
+  content/          projects/*.json, mockups.json, play.json, about.json,
+                    index.ts (loader + the fixed channel list)
+  hooks/            useChannel (power / tuning / readout state), useReducedMotion
+  lib/              route (URL-hash router: channel + page inside it), sound, timing
   styles/           tokens.css (every colour, size and timing), global.css
 scripts/
   bake-textures.mjs   regenerates the CRT grain texture
   prerender.mjs       build step: writes the switched-off set into dist/index.html
-  shoot.mjs, check.mjs, hydrate-check.mjs   dev helpers (screenshots, behaviour checks)
+  shoot.mjs, check.mjs, hydrate-check.mjs, play-check.mjs   dev helpers (screenshots, behaviour checks)
 ```
 
 - **Sizing.** The set is measured in `--u`, where 1u is 1% of the TV's width, so every part scales together. On laptops and desktops the set keeps fixed, near-square proportions (like a real portable TV, with a rounded 1.2:1 screen) and is as large as the window's height allows. On phones the set fills the window and the screen grows from 3:4 to a taller 3:5.2. Narrow and tall windows get the portrait set (screen on top, dials in a row, then the push-keys). The margins are `--stage-margin` and `--stage-margin-y` in `tokens.css`.
@@ -141,10 +172,11 @@ scripts/
 
 ### Accessibility
 
-- Dials, push-keys, the nameplate, power and sound are real buttons with `aria-pressed` and labels such as "Channel 03: Brand Two".
+- Dials, push-keys, the nameplate, power and sound are real buttons with `aria-pressed` and labels such as "Channel 02: Spec Projects".
 - Tab reaches the controls first. The arrow keys, Home and End move between all the channel controls, and Enter or Space tunes. The focus ring is amber.
-- The screen is a focusable, scrollable region that announces the channel ("Now showing: channel 03, Brand Two").
-- With **reduce motion** turned on in the OS, the set skips the power-on, static, dial spin and antenna sway, and channels switch instantly.
+- The screen is a focusable, scrollable region that announces the channel ("Now showing: channel 02, Spec Projects").
+- With **reduce motion** turned on in the OS, the set skips the power-on, static, dial spin and antenna sway; channels switch instantly and the sliding panels hold still.
+- The game's tuner is a real slider (arrow keys work), and its progress is announced to screen readers.
 
 ---
 
@@ -166,4 +198,4 @@ scripts/
    DNS can take a few minutes, and occasionally a few hours, to propagate. Vercel issues the HTTPS certificate automatically once the domain resolves.
 5. **Publishing changes** after that: push to the main branch and Vercel rebuilds and redeploys automatically. Each pull request gets its own preview URL.
 
-`vercel.json` sets long-term caching for the hashed files in `/assets`. Channel links use the URL hash (`/#brand-one`), so no rewrite rules are needed.
+`vercel.json` sets long-term caching for the hashed files in `/assets`. Channel links use the URL hash (`/#spec-projects/brand-one`), so no rewrite rules are needed.

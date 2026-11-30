@@ -1,7 +1,13 @@
 {
   "slug": "brand-two",
   "name": "[Brand Two]",
+  "title": "[Project title — e.g. A relaunch idea for Brand Two]",
   "logo": "/logos/brand-two.svg",
+  "cover": {
+    "src": "",
+    "alt": "[Describe the cover image]",
+    "label": "[Cover image · 16:9 · 1600×900]"
+  },
   "type": "worked-on",
   "category": "[Category — e.g. Packaged foods]",
   "year": 2025,
@@ -16,7 +22,15 @@
   "recommendation": "[What we did — the plan you shipped, who you worked with, and what you owned yourselves.]",
   "outcome": "[The result, stated plainly. Use a real number only if you can share it.]",
   "images": [
-    { "src": "", "alt": "[Describe the image]", "label": "[Campaign creative · 4:3]" },
-    { "src": "", "alt": "[Describe the image]", "label": "[Before / after · 4:3]" }
+    {
+      "src": "",
+      "alt": "[Describe the image]",
+      "label": "[Campaign creative · 4:3]"
+    },
+    {
+      "src": "",
+      "alt": "[Describe the image]",
+      "label": "[Before / after · 4:3]"
+    }
   ]
 }

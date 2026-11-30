@@ -70,5 +70,7 @@
         "url": "https://www.linkedin.com/in/[name-two]"
       }
     ]
-  }
+  },
+  "projectsHeadline": "[One line introducing your spec projects — e.g. Briefs nobody gave us. We answered them anyway.]",
+  "contactHeadline": "[One line inviting people to get in touch — e.g. Got a brand that needs reading? Tell us about it.]"
 }

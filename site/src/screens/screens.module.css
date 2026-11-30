@@ -679,3 +679,185 @@
     animation: none;
   }
 }
+
+/* ───────── spec projects & mock-ups: cards in the sliding panel ───────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid rgba(243, 233, 210, 0.2);
+  background: rgba(14, 18, 16, 0.6);
+  color: var(--phosphor);
+  text-align: left;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+  transition:
+    border-color 180ms,
+    transform 260ms var(--ease-spring),
+    background 180ms;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--amber);
+  background: rgba(242, 165, 65, 0.07);
+  transform: translateY(-3px);
+}
+
+.cardMedia {
+  position: relative;
+  display: block;
+}
+
+.cardLogo {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: clamp(26px, 5cqi, 40px);
+  aspect-ratio: 1;
+  color: var(--phosphor);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgba(0, 0, 0, 0.7));
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 0.85em 0.95em 1em;
+}
+
+.cardMeta {
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.35cqi, 12px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.4cqi, 32px);
+  line-height: 1.05;
+}
+
+.cardTitle {
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: var(--phosphor-dim);
+}
+
+.cardCta {
+  margin-top: 0.4em;
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.35cqi, 12px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--phosphor);
+}
+
+/* "← All spec projects" */
+.back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.4em 0.9em;
+  border: 1px solid rgba(243, 233, 210, 0.35);
+  background: transparent;
+  color: var(--phosphor);
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.5cqi, 13px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+.back:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.footSplit {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8em;
+}
+
+/* ───────── contact form ───────── */
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9em 1em;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.4cqi, 12px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--phosphor-dim);
+}
+
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6em 0.75em;
+  border: 1px solid rgba(243, 233, 210, 0.3);
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--phosphor);
+  font-family: var(--font-body);
+  font-size: clamp(15px, 2.2cqi, 17px);
+  letter-spacing: normal;
+  text-transform: none;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px var(--amber);
+}
+
+.formSend {
+  justify-self: start;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.formNote {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--phosphor-dim);
+}
+
+@container (max-width: 480px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* a channel's one-line intro, sized so the content below stays in view */
+.intro {
+  margin: 0;
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(21px, 3.6cqi, 34px);
+  line-height: 1.15;
+}
