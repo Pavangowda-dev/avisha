@@ -12,7 +12,7 @@
 /* an SVG wordmark is used as a stencil, so it takes the colour of its context */
 .svg {
   display: inline-block;
-  width: 4.6em;
+  width: 2.86em;
   height: 1em;
   background: currentColor;
   mask-repeat: no-repeat;

@@ -3,7 +3,7 @@
   inset: 0;
   height: 100dvh;
   overflow: hidden;
-  background: var(--room);
+  background: #030303;
   isolation: isolate;
 }
 
@@ -16,6 +16,275 @@
     radial-gradient(70% 55% at 50% 38%, var(--room-light), transparent 70%),
     radial-gradient(48% 9% at 50% 97%, rgba(255, 255, 255, 0.07), transparent 70%),
     radial-gradient(140% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6));
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 17%, #b6c9eb88, transparent 1.5px),
+    radial-gradient(circle at 18% 8%, #e4edff67, transparent 1px),
+    radial-gradient(circle at 27% 22%, #cfddf489, transparent 1.4px),
+    radial-gradient(circle at 35% 11%, #c2d3f24a, transparent 1px),
+    radial-gradient(circle at 48% 5%, #dce8fd7a, transparent 1.3px),
+    radial-gradient(circle at 58% 16%, #c2d3f251, transparent 1px),
+    radial-gradient(circle at 68% 8%, #e3edffc2, transparent 1.55px),
+    radial-gradient(circle at 79% 13%, #c2d3f277, transparent 1px),
+    radial-gradient(circle at 92% 10%, #c2d3f24f, transparent 1.2px),
+    radial-gradient(circle at 94% 31%, #cbdaf5a0, transparent 1.5px),
+    radial-gradient(circle at 88% 42%, #cbdaf555, transparent 1px),
+    radial-gradient(circle at 97% 62%, #cbdaf57a, transparent 1.2px),
+    radial-gradient(circle at 7% 43%, #cbdaf578, transparent 1.5px),
+    radial-gradient(circle at 3% 67%, #cbdaf555, transparent 1px),
+    radial-gradient(circle at 13% 59%, #cbdaf556, transparent 1.2px),
+    radial-gradient(circle at 9% 84%, #cbdaf555, transparent 1.1px),
+    radial-gradient(circle at 90% 80%, #cbdaf576, transparent 1.3px),
+    radial-gradient(circle at 80% 92%, #cbdaf550, transparent 1px),
+    radial-gradient(circle at 15% 28%, #eee1ffe0, #bc9eff35 2px, transparent 7px),
+    radial-gradient(circle at 89% 18%, #e5f3ffdf, #92cfff40 2px, transparent 8px),
+    radial-gradient(circle at 92% 76%, #eee1ffc0, #bc9eff30 2px, transparent 6px),
+    radial-gradient(ellipse at 16% 25%, #24242445, transparent 54%),
+    radial-gradient(ellipse at 90% 22%, #2c2c2c50, transparent 47%),
+    radial-gradient(ellipse at 84% 86%, #2222224a, transparent 43%);
+}
+
+.sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 31%, #dacaff8c, transparent 1px),
+    radial-gradient(circle at 77% 67%, #b1daff75, transparent 1px);
+  background-size: 47px 61px, 71px 53px;
+  mask-image:
+    radial-gradient(ellipse at 13% 25%, #000, transparent 42%),
+    radial-gradient(ellipse at 90% 22%, #000, transparent 39%),
+    radial-gradient(ellipse at 86% 84%, #000, transparent 42%);
+  animation: drift 38s ease-in-out infinite alternate;
+}
+
+.nebula,
+.twinkles {
+  position: absolute;
+  inset: 0;
+}
+
+.nebula {
+  background:
+    radial-gradient(ellipse 22% 37% at 8% 45%, #38383855, transparent),
+    radial-gradient(ellipse 23% 20% at 23% 17%, #4646463d, transparent),
+    radial-gradient(ellipse 25% 31% at 93% 29%, #42424245, transparent),
+    radial-gradient(ellipse 26% 19% at 86% 88%, #3a3a3a4d, transparent);
+  animation: drift 30s ease-in-out infinite alternate-reverse;
+}
+
+.galaxy {
+  position: absolute;
+  top: 12%;
+  left: 3%;
+  width: clamp(100px, 18vw, 280px);
+  aspect-ratio: 2.6;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, #eeeeeead, #b0b0b055 12%, transparent 30%),
+    radial-gradient(ellipse at center, transparent 30%, #a8a8a847 43%, #9b9b9b34 53%, transparent 71%);
+  transform: rotate(-28deg);
+  animation: galaxy-drift 34s ease-in-out infinite alternate;
+}
+
+.twinkles {
+  background:
+    radial-gradient(circle at 6% 32%, #fff 0.7px, #a2caff70 1.6px, transparent 5px),
+    radial-gradient(circle at 28% 7%, #fff 0.6px, #d9b3ff80 1.5px, transparent 4px),
+    radial-gradient(circle at 10% 74%, #fff 0.6px, #c6abff80 1.5px, transparent 4px),
+    radial-gradient(circle at 83% 8%, #fff 0.7px, #c9a2ff80 1.5px, transparent 5px),
+    radial-gradient(circle at 96% 48%, #fff 0.7px, #a2caff80 1.5px, transparent 5px),
+    radial-gradient(circle at 88% 91%, #fff 0.6px, #d9b3ff80 1.5px, transparent 4px),
+    radial-gradient(circle at 3% 57%, #fff 0.7px, #cccccc80 1.5px, transparent 4px),
+    radial-gradient(circle at 76% 4%, #fff 0.6px, #dddddd80 1.5px, transparent 4px),
+    radial-gradient(circle at 16% 94%, #fff 0.6px, #bcbcbc80 1.5px, transparent 4px),
+    radial-gradient(circle at 99% 74%, #fff 0.7px, #cccccc80 1.5px, transparent 5px);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+.twinklesFar {
+  rotate: 180deg;
+  animation-duration: 3.4s;
+  animation-delay: -1.7s;
+}
+
+.meteor,
+.comet {
+  position: absolute;
+  width: clamp(30px, 7vw, 100px);
+  height: 1px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #e7efff, #96b8e75c 20%, transparent);
+}
+
+.meteor {
+  top: 17%;
+  left: 20%;
+  opacity: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, #e0efff 14%, #a2c4ff96 42%, transparent);
+  filter: drop-shadow(0 0 4px #abcfff);
+  animation: shooting-star 16s linear infinite;
+}
+
+.meteorRight {
+  top: 11%;
+  left: 77%;
+  width: clamp(24px, 5vw, 75px);
+  animation-delay: -2s;
+}
+
+.meteorLow {
+  top: 72%;
+  left: 92%;
+  width: clamp(22px, 4vw, 60px);
+  animation-delay: -4s;
+}
+
+.meteorHigh {
+  top: 9%;
+  left: 52%;
+  width: clamp(26px, 6vw, 85px);
+  animation-delay: -6s;
+}
+
+.meteorLeft {
+  top: 64%;
+  left: 14%;
+  width: clamp(20px, 4vw, 58px);
+  animation-delay: -8s;
+}
+
+.meteorUpperLeft {
+  top: 36%;
+  left: 11%;
+  width: clamp(22px, 5vw, 72px);
+  animation-delay: -10s;
+}
+
+.meteorLowerRight {
+  top: 88%;
+  left: 86%;
+  width: clamp(24px, 5vw, 76px);
+  animation-delay: -12s;
+}
+
+.meteorLowerLeft {
+  top: 91%;
+  left: 26%;
+  width: clamp(20px, 4vw, 62px);
+  animation-delay: -14s;
+}
+
+.meteorTopEdge {
+  top: 6%;
+  left: 33%;
+  animation-delay: -1s;
+}
+
+.meteorWestEdge {
+  top: 52%;
+  left: 8%;
+  width: clamp(23px, 5vw, 70px);
+  animation-delay: -5s;
+}
+
+.meteorEastEdge {
+  top: 44%;
+  left: 96%;
+  width: clamp(25px, 6vw, 85px);
+  animation-delay: -9s;
+}
+
+.meteorBottomEdge {
+  top: 95%;
+  left: 65%;
+  animation-delay: -13s;
+}
+
+.meteorNorth {
+  top: 5%;
+  left: 66%;
+  animation-delay: -3s;
+}
+
+.meteorWest {
+  top: 78%;
+  left: 18%;
+  animation-delay: -7s;
+}
+
+.meteorEast {
+  top: 25%;
+  left: 95%;
+  animation-delay: -11s;
+}
+
+.meteorSouth {
+  top: 86%;
+  left: 44%;
+  animation-delay: -15s;
+}
+
+.comet {
+  top: 22%;
+  left: 82%;
+  opacity: 0.55;
+  transform: rotate(-29deg);
+  box-shadow: -7px 0 6px -1px #97bbef80;
+  animation: comet-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translate(-1%, 1%) scale(1.02); }
+  to { transform: translate(2%, -2%) scale(1.1); }
+}
+
+@keyframes galaxy-drift {
+  from { transform: translate(-5%, 5%) rotate(-28deg); opacity: 0.65; }
+  to { transform: translate(12%, -10%) rotate(-18deg); opacity: 0.95; }
+}
+
+@keyframes twinkle {
+  from { transform: translate(-0.35%, 0.3%); opacity: 0.4; }
+  to { transform: translate(0.35%, -0.3%); opacity: 1; }
+}
+
+@keyframes comet-drift {
+  to { transform: translate(-34px, 19px) rotate(-29deg); opacity: 0.82; }
+}
+
+@keyframes shooting-star {
+  0%, 10% {
+    opacity: 0;
+    transform: translate(34px, -21px) rotate(-32deg);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  16%, 100% {
+    opacity: 0;
+    transform: translate(-74px, 46px) rotate(-32deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky::before,
+  .nebula,
+  .galaxy,
+  .twinkles,
+  .meteor,
+  .comet {
+    animation: none;
+  }
 }
 
 .stage {

@@ -211,18 +211,12 @@
 }
 
 .wordmark {
-  font-size: max(12px, calc(var(--u) * 1.35));
-  /* engraved chrome lettering */
-  background: linear-gradient(180deg, #ffffff, #c4c8cd 55%, #8b9097);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: max(16px, calc(var(--u) * 2.15));
+  color: var(--chrome-1);
 }
 
 .nameplate[aria-pressed='true'] .wordmark {
-  background: linear-gradient(180deg, #fff3d6, var(--pilot-amber));
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--pilot-amber);
 }
 
 @media (pointer: coarse) {

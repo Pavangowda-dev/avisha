@@ -56,13 +56,12 @@ export interface About {
   /** photo of you both: shown on the About Us key and at the top of the About Us channel */
   aboutPhoto: Picture;
   logo: string;
-  headline: string;
-  intro: string;
+  bio: string[];
   people: { name: string; campus: string; batch: string; focus: string; portrait: Picture }[];
   projectsHeadline: string;
   contactHeadline: string;
-  whatWeDoHeadline: string;
   whatWeDo: { title: string; text: string }[];
+  workWithUs: { emails: string[]; whatsapp: string[] };
   contact: { email: string; linkedin: { label: string; url: string }[] };
 }
 

@@ -69,6 +69,28 @@
   height: 100%;
   min-height: 100%;
   overflow: hidden;
+  background: radial-gradient(ellipse at center, #24211c, #080808 74%);
+}
+
+.homePortrait {
+  position: absolute;
+  inset: 0;
+  background: url('/avisha-portrait.jpg') center 39% / cover no-repeat;
+  animation: portrait-tune 650ms ease-out both, portrait-drift 16s 650ms ease-in-out infinite alternate;
+}
+
+@keyframes portrait-tune {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes portrait-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08) translateY(1%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homePortrait { animation: none; }
 }
 
 .homePhoto {
@@ -88,9 +110,11 @@
   left: 9%;
   display: flex;
   align-items: center;
-  gap: 0.4em;
-  font-size: clamp(13px, 2.3cqi, 22px);
-  color: rgba(243, 233, 210, 0.72);
+  padding: 0.3em 0.5em;
+  border: 1px solid rgba(243, 233, 210, 0.25);
+  background: rgba(12, 12, 12, 0.72);
+  font-size: clamp(16px, 4cqi, 28px);
+  color: var(--phosphor);
 }
 
 .bugMark {
@@ -460,11 +484,67 @@
 }
 
 /* ───────── about ───────── */
-.aboutPhoto {
-  border-radius: 2px;
+.aboutPage {
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+  gap: min(3cqh, 1.2rem);
+  max-width: 75ch;
+  margin-inline: auto;
+  padding: 5cqh 9cqi;
+}
+
+.aboutHeader {
+  color: var(--amber);
+}
+
+.aboutHeader h2 {
+  margin: 0;
+  color: var(--phosphor);
+  font: 400 min(8cqi, 10cqh, 3.5rem) / 1 var(--font-display);
+}
+
+.aboutBio {
+  display: grid;
+  gap: min(2.8cqh, 0.9rem);
+  padding-inline-start: min(3cqi, 1rem);
+  border-inline-start: 1px solid var(--amber);
+  font: min(4cqi, 5.2cqh, 1.2rem) / 1.4 var(--font-body);
+}
+
+.aboutBio p {
+  margin: 0;
+}
+
+.aboutFooter {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--phosphor-faint);
+}
+
+.aboutNext {
+  padding: 0.65em 0;
+  border: 0;
+  background: transparent;
+  color: var(--amber);
+  font: min(3.5cqi, 4.5cqh, 0.85rem) / 1.2 var(--font-label);
+  cursor: pointer;
+}
+
+.aboutNext:hover {
+  text-decoration: underline;
 }
 
 /* ───────── what we do ───────── */
+.article.servicesArticle {
+  padding-block: clamp(22px, 5cqi, 44px) clamp(20px, 4cqi, 38px);
+  gap: clamp(12px, 2.5cqi, 22px);
+}
+
+.servicesArticle .head {
+  gap: clamp(5px, 1.2cqi, 10px);
+}
+
 .practice {
   list-style: none;
   margin: 0;
@@ -474,16 +554,15 @@
 }
 
 .practice li {
-  display: grid;
-  grid-template-columns: clamp(44px, 9cqi, 84px) minmax(0, 1fr);
-  align-items: baseline;
-  padding: 1.1em 0;
+  padding: 0.65em 0;
   border-top: 1px solid var(--phosphor-faint);
 }
 
 .practice h3 {
   margin: 0 0 0.25em;
-  font-weight: 400;
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--amber);
 }
 
 .practice p {
@@ -583,6 +662,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.7em;
+}
+
+.contactBox {
+  display: grid;
+  align-content: start;
+  gap: 0.5em;
+  max-width: 100%;
+  padding: 0.8em 1.1em;
+  border: 1px solid var(--phosphor-faint);
+  font-family: var(--font-label);
+  font-size: clamp(12px, 1.55cqi, 13px);
+}
+
+.contactBox h4 {
+  margin: 0;
+  color: var(--amber);
+}
+
+.contactBox a {
+  justify-self: start;
+  color: inherit;
+  overflow-wrap: anywhere;
 }
 
 .btn {

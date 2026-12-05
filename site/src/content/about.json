@@ -1,6 +1,6 @@
 {
   "brandName": "avisha",
-  "wordmark": "",
+  "wordmark": "/logos/avisha-wordmark.png",
   "names": [
     "[Name One]",
     "[Name Two]"
@@ -17,8 +17,10 @@
     "label": "[Photo of you both together · 4:3]"
   },
   "logo": "/logos/avisha.svg",
-  "headline": "Two sisters who can't walk past a *shelf* without reading it.",
-  "intro": "[Two or three lines on why you started avisha.work together, and what you notice about brands that other people miss.]",
+  "bio": [
+    "We're Avisha, a duo of second-year students at IIM Rohtak: Avika and Veeksha. We love crazy ideas, and somehow crazy ideas love us back.",
+    "Between classes, presentations and exams, something else keeps us awake at night: brands and their stories. As we build our own story, we want to help build a few brands' stories too."
+  ],
   "people": [
     {
       "name": "[Name One]",
@@ -43,31 +45,38 @@
       }
     }
   ],
-  "whatWeDoHeadline": "[One line on what you do — e.g. We read brands closely, then help them say the right thing.]",
   "whatWeDo": [
     {
-      "title": "Research",
-      "text": "[One line — e.g. brand audits, consumer interviews, category maps.]"
+      "title": "Brand Strategy",
+      "text": "Positioning, voice, audience clarity, and the part that makes the brand make sense."
     },
     {
-      "title": "Strategy",
-      "text": "[One line — e.g. positioning, brand architecture, go-to-market.]"
+      "title": "Campaigns & Launches",
+      "text": "Ideas, launches, and brand moments built to actually land."
     },
     {
-      "title": "Stories",
-      "text": "[One line — e.g. brand teardowns and write-ups, like the ones on these channels.]"
+      "title": "Brand Identity & Packaging Direction",
+      "text": "Visual direction, packaging concepts, and rough mockups that show where your brand could go, ready to be finetuned with a designer."
+    },
+    {
+      "title": "Social Media Management",
+      "text": "Content direction, brand voice, founder-led presence, and a clearer way to show up."
     }
   ],
+  "workWithUs": {
+    "emails": ["veekshadharma@gmail.com", "avikapanwar1818@gmail.com"],
+    "whatsapp": ["6360298878", "7703939448"]
+  },
   "contact": {
     "email": "[hello@avisha.work]",
     "linkedin": [
       {
-        "label": "LinkedIn · [Name One]",
-        "url": "https://www.linkedin.com/in/[name-one]"
+        "label": "Veeksha",
+        "url": "https://www.linkedin.com/in/veeksha-d"
       },
       {
-        "label": "LinkedIn · [Name Two]",
-        "url": "https://www.linkedin.com/in/[name-two]"
+        "label": "Avika Panwar",
+        "url": "https://www.linkedin.com/in/avika-panwar-75ab29289"
       }
     ]
   },

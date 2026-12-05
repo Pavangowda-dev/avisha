@@ -109,6 +109,11 @@
     -0.7px 0 rgba(60, 150, 255, 0.34);
 }
 
+.singlePage {
+  overflow: hidden;
+  container-type: size;
+}
+
 .scroll:focus-visible {
   box-shadow: inset 0 0 0 3px var(--amber);
 }

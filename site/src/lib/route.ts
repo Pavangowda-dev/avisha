@@ -31,3 +31,7 @@ export function useSubPage(): string {
     () => '',
   );
 }
+
+export function useRouteHash(): string {
+  return useSyncExternalStore(subscribe, () => window.location.hash, () => '');
+}

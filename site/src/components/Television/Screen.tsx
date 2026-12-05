@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+﻿import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { channels, indexOf, pad } from '../../content';
 import type { Power, Readout } from '../../hooks/useChannel';
 import { useSubPage } from '../../lib/route';
@@ -58,9 +58,9 @@ export function Screen({ power, shown, switching, readout, reducedMotion, onTune
   const content = () => {
     switch (channel.kind) {
       case 'home':
-        return <HomeChannel number={channel.number} />;
+        return <HomeChannel />;
       case 'projects':
-        return <SpecProjectsChannel number={channel.number} />;
+        return <SpecProjectsChannel />;
       case 'mockups':
         return <MockupsChannel number={channel.number} />;
       case 'contact':
@@ -79,7 +79,7 @@ export function Screen({ power, shown, switching, readout, reducedMotion, onTune
       <div className={s.picture}>
         <div
           ref={scroller}
-          className={s.scroll}
+          className={channel.kind === 'about' || channel.kind === 'projects' ? `${s.scroll} ${s.singlePage}` : s.scroll}
           tabIndex={live ? 0 : -1}
           role="region"
           aria-live="polite"
